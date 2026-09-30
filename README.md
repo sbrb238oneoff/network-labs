@@ -9,3 +9,4 @@ Lab environment for learning and practicing:
 - Ansible
 - Python
 - Containerlab
+Current focus: Docker fundamentals
