@@ -1,2 +1,8 @@
 .venv/
 .DS_Store
+
+# Containerlab generated runtime data
+clab-*/
+
+# Old VS Code/Docker devcontainer setup
+.devcontainer/
