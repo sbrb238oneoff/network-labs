@@ -1,0 +1,39 @@
+resource "cml2_lab" "interview" {
+  title       = "Network Interview Lab"
+  description = "Cisco routing and automation practice"
+}
+
+resource "cml2_node" "r1" {
+  lab_id         = cml2_lab.interview.id
+  label          = "R1"
+  nodedefinition = "iol-xe"
+  x              = -150
+  y              = 0
+}
+
+resource "cml2_node" "r2" {
+  lab_id         = cml2_lab.interview.id
+  label          = "R2"
+  nodedefinition = "iol-xe"
+  x              = 150
+  y              = 0
+}
+
+resource "cml2_link" "r1_r2" {
+  lab_id = cml2_lab.interview.id
+  node_a = cml2_node.r1.id
+  slot_a = 0
+  node_b = cml2_node.r2.id
+  slot_b = 0
+}
+
+resource "cml2_lifecycle" "start" {
+  lab_id = cml2_lab.interview.id
+  state  = "STARTED"
+
+  depends_on = [
+    cml2_node.r1,
+    cml2_node.r2,
+    cml2_link.r1_r2
+  ]
+}
