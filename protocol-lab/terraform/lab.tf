@@ -31,11 +31,16 @@ resource "cml2_lifecycle" "start" {
   lab_id = cml2_lab.interview.id
   state  = "STARTED"
 
-  depends_on = [
-    cml2_node.r1,
-    cml2_node.r2,
-    cml2_link.r1_r2
-  ]
+depends_on = [
+  cml2_node.r1,
+  cml2_node.r2,
+  cml2_node.mgmt_bridge,
+  cml2_node.mgmt_switch,
+  cml2_link.r1_r2,
+  cml2_link.bridge_switch,
+  cml2_link.switch_r1,
+  cml2_link.switch_r2
+]
 }
 
 resource "cml2_node" "mgmt_bridge" {
