@@ -6,3 +6,10 @@ clab-*/
 
 # Old VS Code/Docker devcontainer setup
 .devcontainer/
+
+# Terraform generated files and credentials
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfvars
+**/.terraform.tfstate.lock.info

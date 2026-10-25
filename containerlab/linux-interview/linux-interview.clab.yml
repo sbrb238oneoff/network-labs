@@ -1,0 +1,41 @@
+name: linux-interview
+
+topology:
+  kinds:
+    nokia_srlinux:
+      type: ixr-d3
+      image: ghcr.io/nokia/srlinux
+
+  nodes:
+    host1:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      cmd: sleep infinity
+      exec:
+        - ip addr add 192.168.10.10/24 dev eth1
+        - ip link set eth1 up
+        - ip route add 192.168.20.0/24 via 192.168.10.1
+
+    r1:
+      kind: nokia_srlinux
+      startup-config: configs/r1.cli
+      enforce-startup-config: true
+
+    r2:
+      kind: nokia_srlinux
+      startup-config: configs/r2.cli
+      enforce-startup-config: true
+
+    host2:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      cmd: sleep infinity
+      exec:
+        - ip addr add 192.168.20.10/24 dev eth1
+        - ip link set eth1 up
+        - ip route add 192.168.10.0/24 via 192.168.20.1
+
+  links:
+    - endpoints: ["host1:eth1", "r1:ethernet-1/2"]
+    - endpoints: ["r1:ethernet-1/1", "r2:ethernet-1/1"]
+    - endpoints: ["r2:ethernet-1/2", "host2:eth1"]
