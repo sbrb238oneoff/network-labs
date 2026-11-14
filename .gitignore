@@ -13,3 +13,11 @@ clab-*/
 **/*.tfstate.*
 **/*.tfvars
 **/.terraform.tfstate.lock.info
+sr-mpls-lab/backups/
+
+# Nornir generated logs
+**/nornir.log
+
+# Python cache
+**/__pycache__/
+**/*.pyc

@@ -9,6 +9,7 @@ resource "cml2_node" "pe1" {
   nodedefinition = "cat8000v"
   x              = 0
   y              = 0
+  configuration  = file("${path.module}/../configs/pe1.cfg")
 }
 
 resource "cml2_lifecycle" "start" {
@@ -29,6 +30,7 @@ resource "cml2_node" "p1" {
   nodedefinition = "cat8000v"
   x              = 150
   y              = 0
+  configuration  = file("${path.module}/../configs/p1.cfg")
 }
 
 resource "cml2_node" "pe2" {
@@ -37,6 +39,7 @@ resource "cml2_node" "pe2" {
   nodedefinition = "cat8000v"
   x              = 300
   y              = 0
+  configuration  = file("${path.module}/../configs/pe2.cfg")
 }
 
 resource "cml2_link" "pe1_p1" {

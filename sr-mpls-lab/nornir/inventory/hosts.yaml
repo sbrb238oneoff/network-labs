@@ -1,0 +1,14 @@
+# Replace documentation addresses with each router's REACHABLE management IP
+# after the next Cisco DevNet reservation is active.
+PE1:
+  hostname: 192.0.2.11
+  username: labadmin
+  platform: ios
+P1:
+  hostname: 192.0.2.12
+  username: labadmin
+  platform: ios
+PE2:
+  hostname: 192.0.2.13
+  username: labadmin
+  platform: ios
