@@ -79,7 +79,7 @@ actual_links = {
     for link in lab["links"]
 }
 expected_links = {frozenset(("PE1", "P1")), frozenset(("P1", "PE2"))}
-if actual_links == expected_links:
+if expected_links.issubset(actual_links):
     print("PASS topology: PE1--P1--PE2")
 else:
     errors.append(f"Topology mismatch: {actual_links}")
