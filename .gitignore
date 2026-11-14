@@ -14,3 +14,6 @@ clab-*/
 **/*.tfvars
 **/.terraform.tfstate.lock.info
 sr-mpls-lab/backups/
+
+# Nornir generated logs
+**/nornir.log
