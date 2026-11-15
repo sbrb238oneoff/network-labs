@@ -21,7 +21,13 @@ resource "cml2_lifecycle" "start" {
     cml2_node.p1,
     cml2_node.pe2,
     cml2_link.pe1_p1,
-    cml2_link.p1_pe2
+    cml2_link.p1_pe2,
+    cml2_link.pe1_source,
+    cml2_link.pe2_receiver,
+    cml2_link.mgmt_uplink,
+    cml2_link.mgmt_pe1,
+    cml2_link.mgmt_p1,
+    cml2_link.mgmt_pe2
   ]
 }
 resource "cml2_node" "p1" {
