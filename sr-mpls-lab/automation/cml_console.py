@@ -3,6 +3,7 @@
 import argparse
 import getpass
 import re
+import os
 
 import pexpect
 
@@ -15,7 +16,9 @@ command = args.command.strip()
 if not command.lower().startswith("show "):
     parser.error("Only 'show' commands are allowed")
 
-password = getpass.getpass("CML developer password: ")
+password = os.environ.get("CML_PASSWORD") or getpass.getpass(
+    "CML developer password: "
+)
 prompt = rf"(?m)^{re.escape(args.router)}[>#]\s*$"
 
 child = pexpect.spawn(
