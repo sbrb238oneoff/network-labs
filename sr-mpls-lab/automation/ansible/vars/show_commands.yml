@@ -1,0 +1,6 @@
+
+---
+show_commands:
+  - show ip interface brief
+  - show ip route summary
+  - show isis neighbors

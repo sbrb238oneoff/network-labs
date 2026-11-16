@@ -1,0 +1,34 @@
+
+---
+- name: Verify CML network routers
+  hosts: routers
+  connection: local
+  gather_facts: false
+  serial: 1
+
+  vars_files:
+    - vars/show_commands.yml
+
+  tasks:
+    - name: Execute IOS show commands
+      ansible.builtin.command:
+        argv:
+          - "{{ ansible_playbook_python }}"
+          - "{{ playbook_dir }}/../cml_console.py"
+          - "--router"
+          - "{{ inventory_hostname }}"
+          - "--command"
+          - "{{ item }}"
+      loop: "{{ show_commands }}"
+      register: checks
+      changed_when: false
+      no_log: true
+      environment:
+        CML_PASSWORD: "{{ lookup('ansible.builtin.env', 'CML_PASSWORD') }}"
+
+    - name: Display verification results
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} | {{ item.item }}:\n{{ item.stdout }}"
+      loop: "{{ checks.results }}"
+      loop_control:
+        label: "{{ item.item }}"
