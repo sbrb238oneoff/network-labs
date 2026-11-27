@@ -1,6 +1,10 @@
 
 ---
-show_commands:
+common_show_commands:
   - show ip interface brief
   - show ip route summary
   - show isis neighbors
+  - show mpls forwarding-table
+
+pe_show_commands:
+  - show bgp vpnv4 unicast all summary

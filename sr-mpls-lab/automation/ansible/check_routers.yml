@@ -5,6 +5,11 @@
   connection: local
   gather_facts: false
   serial: 1
+  vars_prompt:
+    - name: cml_password
+      prompt: "Enter CML developer password"
+      private: true
+      confirm: false
 
   vars_files:
     - vars/show_commands.yml
@@ -19,12 +24,12 @@
           - "{{ inventory_hostname }}"
           - "--command"
           - "{{ item }}"
-      loop: "{{ show_commands }}"
+      loop: "{{ common_show_commands + (pe_show_commands if 'pe' in group_names else []) }}"
       register: checks
       changed_when: false
       no_log: true
       environment:
-        CML_PASSWORD: "{{ lookup('ansible.builtin.env', 'CML_PASSWORD') }}"
+        CML_PASSWORD: "{{ cml_password }}"
 
     - name: Display verification results
       ansible.builtin.debug:
@@ -32,3 +37,24 @@
       loop: "{{ checks.results }}"
       loop_control:
         label: "{{ item.item }}"
+
+
+- name: Generate CML verification report
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Write readable router report
+      ansible.builtin.copy:
+        dest: "{{ lookup('env', 'HOME') }}/cml-router-checks.txt"
+        mode: '0600'
+        content: |
+          {% for router in groups['routers'] %}
+          ========== {{ router }} ==========
+          {% for result in hostvars[router].checks.results %}
+          --- {{ result.item }} ---
+          {{ result.stdout }}
+
+          {% endfor %}
+          {% endfor %}
