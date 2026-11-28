@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars only if you want a stable endpoint/username.
+# This file deliberately does not contain passwords.
+cml_address  = "https://10.10.20.161"
+cml_username = "developer"
+# cml_password = NEVER COMMIT THIS
+# router_nodedefinition  = "iosv"
+# desktop_nodedefinition = "desktop"
