@@ -1,0 +1,40 @@
+---
+# Read-only IOSv audit: compare each live running-config with the Git-tracked
+# Terraform startup config, and save a local backup. No config is pushed.
+- name: Capture IOSv running configuration and audit against Git
+  hosts: iosv
+  gather_facts: false
+  vars:
+    baseline_dir: "{{ playbook_dir }}/../../configs"
+    backup_dir: "{{ playbook_dir }}/../../backups/live"
+
+  tasks:
+    - name: Confirm the Git-tracked startup file exists
+      ansible.builtin.stat:
+        path: "{{ baseline_dir }}/{{ inventory_hostname | lower }}.cfg"
+      delegate_to: localhost
+      register: baseline
+
+    - name: Stop if this router has no Git baseline
+      ansible.builtin.assert:
+        that:
+          - baseline.stat.exists
+        fail_msg: "Missing Git baseline: {{ baseline_dir }}/{{ inventory_hostname | lower }}.cfg"
+
+    - name: Back up running config and compare it with Git baseline (READ ONLY)
+      cisco.ios.ios_config:
+        backup: true
+        backup_options:
+          dir_path: "{{ backup_dir }}"
+          filename: "{{ inventory_hostname | lower }}.cfg"
+        diff_against: intended
+        intended_config: "{{ lookup('ansible.builtin.file', baseline_dir ~ '/' ~ (inventory_hostname | lower) ~ '.cfg') }}"
+        diff_ignore_lines:
+          - '^! Last configuration change'
+          - '^! NVRAM config last updated'
+      diff: true
+      register: audit_result
+
+    - name: Show saved backup path
+      ansible.builtin.debug:
+        msg: "Live configuration saved to {{ audit_result.backup_path }}. Compare the --diff output; review changes before updating Git."

@@ -1,0 +1,22 @@
+---
+# Copy to inventory.yml and replace the management-IP placeholders.
+# These must be directly reachable IOSv SSH addresses, NOT the CML web server IP.
+all:
+  children:
+    iosv:
+      vars:
+        ansible_connection: ansible.netcommon.network_cli
+        ansible_network_os: cisco.ios.ios
+        ansible_user: cisco
+        ansible_command_timeout: 60
+      hosts:
+        R1:
+          ansible_host: REPLACE_WITH_R1_SSH_IP
+        R2:
+          ansible_host: REPLACE_WITH_R2_SSH_IP
+        R3:
+          ansible_host: REPLACE_WITH_R3_SSH_IP
+        R4:
+          ansible_host: REPLACE_WITH_R4_SSH_IP
+        R5:
+          ansible_host: REPLACE_WITH_R5_SSH_IP
