@@ -12,3 +12,7 @@
 .DS_Store
 __pycache__/
 *.pyc
+
+# Ansible local inventory and configuration backups
+/backups/
+/automation/ansible/inventory.yml
