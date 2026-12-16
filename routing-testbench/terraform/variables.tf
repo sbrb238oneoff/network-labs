@@ -22,8 +22,14 @@ variable "router_nodedefinition" {
   default     = "iosv"
 }
 
-variable "desktop_nodedefinition" {
-  description = "CML graphical Linux desktop node-definition ID."
+variable "host_nodedefinition" {
+  description = "CML Linux endpoint node-definition ID."
   type        = string
-  default     = "desktop"
+  default     = "ubuntu"
+}
+
+variable "host_password" {
+  description = "Ubuntu lab console password."
+  type        = string
+  sensitive   = true
 }
