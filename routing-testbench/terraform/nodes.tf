@@ -1,6 +1,4 @@
 locals {
-  # Router configurations are intentionally only L3 addressing.
-  # Dynamic routing is added in later, independently testable phases.
   routers = {
     R1 = { x = 0, y = 0 }
     R2 = { x = 250, y = 0 }
@@ -10,8 +8,18 @@ locals {
   }
 
   hosts = {
-    SRC = { x = -190, y = 0 }
-    RCV = { x = 950, y = 0 }
+    SRC = {
+      x          = -190
+      y          = 0
+      ip_address = "172.16.10.10/24"
+      gateway    = "172.16.10.1"
+    }
+    RCV = {
+      x          = 950
+      y          = 0
+      ip_address = "172.16.20.10/24"
+      gateway    = "172.16.20.1"
+    }
   }
 }
 
@@ -31,8 +39,15 @@ resource "cml2_node" "hosts" {
 
   lab_id         = cml2_lab.routing.id
   label          = each.key
-  nodedefinition = var.desktop_nodedefinition
-  configuration  = file("${path.module}/../configs/${lower(each.key)}.sh")
-  x              = each.value.x
-  y              = each.value.y
+  nodedefinition = var.host_nodedefinition
+
+  configuration = templatefile("${path.module}/../configs/ubuntu.yaml.tftpl", {
+    hostname   = lower(each.key)
+    ip_address = each.value.ip_address
+    gateway    = each.value.gateway
+    password   = var.host_password
+  })
+
+  x = each.value.x
+  y = each.value.y
 }
